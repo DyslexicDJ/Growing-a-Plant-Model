@@ -170,17 +170,17 @@ public class PlantDashboard extends JFrame {
 					if (lightFrequency >= 400 && lightFrequency <= 500) {
 						atp += 18;
 						nadph += 12;
-						waterSoil -= 12;
+						waterSoil -= 6;
 					} else if (lightFrequency >= 500 && lightFrequency <= 600) {
 						
 						atp += 3;
 						nadph += 2;
-						waterSoil -= 2;
+						waterSoil -= 1;
 
 					}else {
 						atp += 12;
 						nadph += 8;
-						waterSoil -= 8;
+						waterSoil -= 4;
 					}
 				}
 				for (int h = 0; h < (24); h++) {
