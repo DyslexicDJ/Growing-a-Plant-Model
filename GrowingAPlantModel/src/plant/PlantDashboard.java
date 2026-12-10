@@ -120,6 +120,9 @@ public class PlantDashboard extends JFrame {
 
 		JButton refreshButton = new JButton("Calculate");
 
+		
+		
+		
 		refreshButton.addActionListener(e -> {
 
 			int waterAmount = waterSlider.getValue();
@@ -132,17 +135,12 @@ public class PlantDashboard extends JFrame {
 
 			int waterSoil = 0;
 			int waterMol = waterAmount * 18;
-			double growRate = 0.84;
+			double growRate = 0.035;
 			double plantHeight = 0;
 			int growTime = 49;
-
-			if (lightFrequency >= 500 && lightFrequency <= 600) {
-				growRate = growRate * 0.5;
-
-			} else if (lightFrequency >= 600 && lightFrequency <= 700) {
-				growRate = growRate * 0.75;
-
-			}
+			int atp = 0;
+			int nadph = 0;
+			
 
 			for (int d = 0; d < growTime; d++) {
 				switch (wateringSchedule) {
@@ -169,16 +167,43 @@ public class PlantDashboard extends JFrame {
 					break;
 				}
 				for (int h = 0; h < lightHours; h++) {
-					if (waterSoil > 12) {
-						plantHeight += growRate / 24;
+					if (lightFrequency >= 400 && lightFrequency <= 500) {
+						atp += 18;
+						nadph += 12;
 						waterSoil -= 12;
+					} else if (lightFrequency >= 500 && lightFrequency <= 600) {
+						
+						atp += 3;
+						nadph += 2;
+						waterSoil -= 2;
+
+					}else {
+						atp += 12;
+						nadph += 8;
+						waterSoil -= 8;
 					}
 				}
+				for (int h = 0; h < (24); h++) {
+					if (waterSoil >= 12 && atp >= 18 && nadph >= 12) {
+						plantHeight += growRate;
+						waterSoil -= 12;
+						atp -= 18;
+						nadph -= 12;
+					}
+				}
+					
+					
+				
 			}
 
-			heightLabel.setText(Math.round(plantHeight) + " cm");
+			heightLabel.setText(plantHeight + " cm");
 
-			growthRateLabel.setText(growRate + " cm/day");
+			if(plantHeight > 0) {
+				growthRateLabel.setText((plantHeight / growTime) + " cm/day");
+			}else {
+				growthRateLabel.setText("0 cm/day");
+			}
+			
 
 		});
 
